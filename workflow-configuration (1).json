@@ -1,0 +1,224 @@
+{
+  "version": 2,
+  "application": "RBB SSO Portal",
+  "channel": "Web portal",
+  "iam": "SSO / AD Authentication",
+  "common": "Audit Logging,Error Logging",
+  "hosting": "Hosting VM",
+  "boundary": "",
+  "network": "DNS",
+  "infra": "SQL Server Database",
+  "steps": [
+    {
+      "id": "S1",
+      "type": "Start / Trigger",
+      "name": "URL Access",
+      "actor": "User",
+      "tech": "Web portal",
+      "condition": "URLAccessibility",
+      "layer": "0",
+      "status": "Implemented",
+      "paths": [
+        {
+          "label": "Browse",
+          "to": "S2"
+        }
+      ],
+      "position": {
+        "x": 500,
+        "y": 90
+      }
+    },
+    {
+      "id": "S2",
+      "type": "Authentication",
+      "name": "Authenticate user",
+      "actor": "Identity service",
+      "tech": "SSO / IAM",
+      "condition": "Identity valid?",
+      "layer": "0",
+      "status": "Implemented",
+      "paths": [
+        {
+          "label": "Success",
+          "to": "S3"
+        },
+        {
+          "label": "Failure",
+          "to": "S8"
+        }
+      ],
+      "position": {
+        "x": 500,
+        "y": 280
+      }
+    },
+    {
+      "id": "S3",
+      "type": "API Integration",
+      "name": "RBBQuickLinkPage",
+      "actor": "ApplicationList",
+      "tech": "Validation service",
+      "condition": "Required data valid?",
+      "layer": "1",
+      "status": "Implemented",
+      "paths": [
+        {
+          "label": "Yes",
+          "to": "S4"
+        }
+      ],
+      "position": {
+        "x": 333.3333333333333,
+        "y": 470
+      }
+    },
+    {
+      "id": "S4",
+      "type": "Validation",
+      "name": "ApplicationNavigation",
+      "actor": "User",
+      "tech": "Workflow engine",
+      "condition": "UserAccessibility",
+      "layer": "2",
+      "status": "Implemented",
+      "paths": [
+        {
+          "label": "CATS",
+          "to": "S5"
+        },
+        {
+          "label": "LTR",
+          "to": "S10"
+        }
+      ],
+      "position": {
+        "x": 500,
+        "y": 660
+      }
+    },
+    {
+      "id": "S5",
+      "type": "API Integration",
+      "name": "CATSValidation",
+      "actor": "User",
+      "tech": "ADO",
+      "condition": "UserAccessibility",
+      "layer": "2",
+      "status": "Implemented",
+      "paths": [
+        {
+          "label": "Success",
+          "to": "S6"
+        }
+      ],
+      "position": {
+        "x": 333.3333333333333,
+        "y": 850
+      }
+    },
+    {
+      "id": "S6",
+      "type": "Interface / Messaging",
+      "name": "CATSHomePage",
+      "actor": "Application",
+      "tech": "Workflow",
+      "condition": "None",
+      "layer": "6",
+      "status": "Implemented",
+      "paths": [
+        {
+          "label": "Success",
+          "to": "S7"
+        },
+        {
+          "label": "Failure",
+          "to": "S3"
+        }
+      ],
+      "position": {
+        "x": 333.3333333333333,
+        "y": 1040
+      }
+    },
+    {
+      "id": "S7",
+      "type": "End",
+      "name": "Request completed",
+      "actor": "Customer",
+      "tech": "",
+      "condition": "",
+      "layer": "3",
+      "status": "Implemented",
+      "paths": [],
+      "position": {
+        "x": 500,
+        "y": 1230
+      }
+    },
+    {
+      "id": "S8",
+      "type": "Interface / Messaging",
+      "name": "Request Rejected",
+      "actor": "Customer",
+      "tech": "",
+      "condition": "",
+      "layer": "3",
+      "status": "Implemented",
+      "paths": [
+        {
+          "label": "Access Denied",
+          "to": "S1"
+        }
+      ],
+      "position": {
+        "x": 666.6666666666666,
+        "y": 470
+      }
+    },
+    {
+      "id": "S9",
+      "type": "API Integration",
+      "name": "LTRHomePage",
+      "actor": "Application",
+      "tech": "Workflow",
+      "condition": "None",
+      "layer": "6",
+      "status": "Implemented",
+      "paths": [
+        {
+          "label": "Success",
+          "to": "S7"
+        }
+      ],
+      "position": {
+        "x": 666.6666666666666,
+        "y": 1040
+      }
+    },
+    {
+      "id": "S10",
+      "type": "API Integration",
+      "name": "LTRValidation",
+      "actor": "User",
+      "tech": "ADO",
+      "condition": "UserValidation",
+      "layer": "2",
+      "status": "Implemented",
+      "paths": [
+        {
+          "label": "Success",
+          "to": "S9"
+        },
+        {
+          "label": "Failure",
+          "to": "S3"
+        }
+      ],
+      "position": {
+        "x": 666.6666666666666,
+        "y": 850
+      }
+    }
+  ]
+}
